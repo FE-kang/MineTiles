@@ -198,3 +198,31 @@ def test_rewrite_root_tileset_uris_recursively():
     assert rewritten["root"]["children"][1]["url"] == "../releases/v001-test/legacy-top.b3dm"
     # Original document is untouched.
     assert doc["root"]["content"]["uri"] == "root.b3dm"
+
+
+def test_b3dm_allows_up_to_seven_zero_alignment_padding_bytes(tmp_path):
+    path = tmp_path / "padded.b3dm"
+    base = make_b3dm()
+    for padding in (1, 4, 7):
+        data = bytearray(base + b"\x00" * padding)
+        data[8:12] = len(data).to_bytes(4, "little")
+        path.write_bytes(data)
+        assert validate_b3dm_file(path) == len(data)
+
+    # Standalone GLB still requires an exact byteLength match.
+    glb = tmp_path / "padded.glb"
+    glb.write_bytes(make_glb() + b"\x00" * 4)
+    from minetiles.tileset import validate_glb_file
+
+    with pytest.raises(ValidationError, match="byteLength mismatch"):
+        validate_glb_file(glb)
+
+
+def test_b3dm_rejects_excess_or_nonzero_trailing_padding(tmp_path):
+    path = tmp_path / "bad-padding.b3dm"
+    for padding in (b"\x00" * 8, b"\x00\x00\x01\x00"):
+        data = bytearray(make_b3dm() + padding)
+        data[8:12] = len(data).to_bytes(4, "little")
+        path.write_bytes(data)
+        with pytest.raises(ValidationError, match="byteLength mismatch"):
+            validate_b3dm_file(path)

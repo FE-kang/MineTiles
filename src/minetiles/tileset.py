@@ -37,8 +37,20 @@ def _require_numbers(values: Any, count: int, context: str) -> None:
         raise ValidationError(f"{context} must contain only finite numbers")
 
 
-def _validate_glb_stream(handle, offset: int, length: int, path: Path) -> None:
-    """Validate a GLB 2.0 payload without loading the binary chunk into memory."""
+def _validate_glb_stream(
+    handle,
+    offset: int,
+    length: int,
+    path: Path,
+    *,
+    allow_b3dm_padding: bool = False,
+) -> None:
+    """Validate a GLB 2.0 payload without loading the binary chunk into memory.
+
+    A B3DM payload may end with up to seven zero bytes of alignment padding after
+    the GLB declared by its header (the B3DM tile itself is 8-byte aligned).
+    Standalone GLB files must match their declared byteLength exactly.
+    """
     if length < _GLB_HEADER.size:
         raise ValidationError(f"GLB payload is shorter than its 12-byte header: {path}")
     handle.seek(offset)
@@ -48,11 +60,12 @@ def _validate_glb_stream(handle, offset: int, length: int, path: Path) -> None:
     magic, version, declared_length = _GLB_HEADER.unpack(header)
     if magic != b"glTF" or version != 2:
         raise ValidationError(f"Invalid GLB 2.0 header in {path}")
-    if declared_length != length:
+    slack = length - declared_length
+    if slack < 0 or (slack > 0 and (not allow_b3dm_padding or slack > 7)):
         raise ValidationError(
             f"GLB byteLength mismatch in {path}: header={declared_length}, region={length}"
         )
-    if length < _GLB_HEADER.size + _GLB_CHUNK_HEADER.size:
+    if declared_length < _GLB_HEADER.size + _GLB_CHUNK_HEADER.size:
         raise ValidationError(f"GLB payload has no JSON chunk: {path}")
     chunk_header = handle.read(_GLB_CHUNK_HEADER.size)
     if len(chunk_header) != _GLB_CHUNK_HEADER.size:
@@ -62,8 +75,16 @@ def _validate_glb_stream(handle, offset: int, length: int, path: Path) -> None:
         raise ValidationError(f"First GLB chunk is not JSON in {path}")
     if chunk_length == 0 or chunk_length % 4 != 0:
         raise ValidationError(f"GLB JSON chunk length is invalid in {path}: {chunk_length}")
-    if _GLB_HEADER.size + _GLB_CHUNK_HEADER.size + chunk_length > length:
+    if _GLB_HEADER.size + _GLB_CHUNK_HEADER.size + chunk_length > declared_length:
         raise ValidationError(f"GLB JSON chunk exceeds file length in {path}")
+    if slack:
+        handle.seek(offset + declared_length)
+        padding = handle.read(slack)
+        if len(padding) != slack or padding != b"\x00" * slack:
+            raise ValidationError(
+                f"GLB byteLength mismatch in {path}: header={declared_length}, "
+                f"region={length} (non-zero trailing padding)"
+            )
 
 
 def validate_b3dm_file(path: Path) -> int:
@@ -97,7 +118,9 @@ def validate_b3dm_file(path: Path) -> int:
             payload_length = size - payload_start
             if payload_length == 0:
                 raise ValidationError(f"B3DM tile contains no GLB payload: {path}")
-            _validate_glb_stream(handle, payload_start, payload_length, path)
+            _validate_glb_stream(
+                handle, payload_start, payload_length, path, allow_b3dm_padding=True
+            )
     except OSError as exc:
         raise ValidationError(f"Cannot read B3DM tile {path}: {exc}") from exc
     return size
