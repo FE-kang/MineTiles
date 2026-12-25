@@ -333,7 +333,8 @@ systemctl list-timers minetiles-build.timer
 ## 验证范围与已知边界
 
 - 本仓库的自动化测试（`tests/`）覆盖配置/归档、GeoJSON 区域、EXIF/CSV GPS、更新筛选、B3DM/GLB/外部 tileset 校验、不可变发布与篡改检测、原子切换语义、回滚、清理、run 状态与日志、ODM 命令构造与失败处理、CLI 端到端流程。测试中的 ODM 由 **fake runner** 模拟，不调用真实 Docker/ODM。
-- 当前交付环境没有 Docker、ODM、Obj2Tiles、Nginx 和真实矿区航片，因此**真实 ODM 摄影测量重建、真实 Obj2Tiles 输出兼容性和 nginx -t 尚未在本机执行**。首次上线前请在目标机器执行一个真实小区块构建，并运行 `minetiles verify` 与 `nginx -t`。
+- 真实数据验证记录见 [`docs/validation/README.md`](docs/validation/README.md) 与 [`docs/validation/cesium-two-releases.png`](docs/validation/cesium-two-releases.png)：已用 Cesium 官方真实 B3DM 示例发布两个不可变版本，并在 CesiumJS 1.121 中经稳定入口加载、切换和回滚截图；真实 B3DM 校验过程中发现并修复了 8 字节对齐零填充兼容问题。也已下载 Brighton Beach 真实无人机航片，验证了归档保留、EXIF GPS 解析、局部更新区域筛选与 ODM 输入工作副本生成。
+- 当前交付环境没有 Docker、ODM、Obj2Tiles、Nginx 和真实矿区航片，因此**真实 ODM 摄影测量重建、真实 Obj2Tiles 输出兼容性和 nginx -t 尚未在本机执行**。上述验证中的 Cesium 静态服务由 Python `http.server` 模拟 `/minetiles/` 目录映射，页面底图使用本地经纬网纹理。首次上线前请在目标机器执行一个真实小区块构建，并运行 `minetiles verify` 与 `nginx -t`。
 - 校验是结构与完整性校验，不评估重建几何精度、正射/纹理质量、地理配准误差或视觉空洞；这些仍需人工检查成果。
 - 有效影像替代以相机位置点与补飞区域的关系为准，不会计算相机视场 footprint 或影像重叠网格；补飞区域应外扩覆盖重叠区，并先用 `plan` 确认。
 - 发布采用单机文件锁和 POSIX 原子 rename；不支持多个主机同时写同一 `published` 目录。Web 服务器与构建机分开时，需要用你选择的同步方式把**完整**的 `releases/` 和更新后的 `active/` 同步过去，并保持相对目录结构。
