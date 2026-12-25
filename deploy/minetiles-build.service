@@ -1,0 +1,17 @@
+[Unit]
+Description=MineTiles scheduled full-mine rebuild and release
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Create this dedicated account and adjust /opt/minetiles paths for your host.
+User=minetiles
+Group=minetiles
+WorkingDirectory=/opt/minetiles
+# The script exits non-zero on failure; inspect data/runs/<run-id>/run.json and
+# `journalctl -u minetiles-build.service` for diagnostics. A failed build never
+# replaces the active release.
+ExecStart=/opt/minetiles/scripts/build.sh --config /opt/minetiles/minetiles.toml
+Nice=10
+TimeoutStartSec=0

@@ -1,0 +1,88 @@
+# MineTiles Nginx site example.
+#
+# Assumptions:
+#   - `data/published` from minetiles.toml is deployed (or copied/synced) to
+#     /srv/minetiles on the web server.
+#   - root /srv maps URL /minetiles/... to /srv/minetiles/...
+#   - TLS is normally terminated by a reverse proxy or a certbot-managed server;
+#     add listen 443 ssl and your certificates before exposing this publicly.
+#
+# Install under /etc/nginx/conf.d/minetiles.conf, then:
+#   nginx -t && systemctl reload nginx
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name tiles.example.com;
+
+    root /srv;
+    autoindex off;
+
+    # Release files are immutable and may be cached for a year. The active
+    # tileset entry is never cached, so viewers always see the latest approved
+    # release or a rollback immediately. `always` keeps security/CORS headers
+    # present on error responses too.
+    #
+    # Dot-files (.lock, .staging-*, .activate-*) are never served. This regex
+    # location intentionally has no ^~ prefix competitors.
+    location ~ /\. {
+        deny all;
+    }
+
+    # Stable entry point for viewers. Always fetch a fresh root tileset.
+    location = /minetiles/active/tileset.json {
+        limit_except GET HEAD {
+            deny all;
+        }
+        add_header Cache-Control "no-store, max-age=0" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files /minetiles/active/tileset.json =404;
+    }
+
+    # Optional diagnostics: which immutable release the active entry points to.
+    location = /minetiles/active/release.json {
+        limit_except GET HEAD {
+            deny all;
+        }
+        add_header Cache-Control "no-store, max-age=0" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files /minetiles/active/release.json =404;
+    }
+
+    location /minetiles/active/ {
+        limit_except GET HEAD {
+            deny all;
+        }
+        add_header Cache-Control "no-store, max-age=0" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+
+    # Immutable, versioned release assets (tileset.json, *.b3dm, external child
+    # tilesets, etc.). URLs never change contents, so long-lived caching is safe.
+    location /minetiles/releases/ {
+        limit_except GET HEAD {
+            deny all;
+        }
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Access-Control-Allow-Origin "*" always;
+
+        default_type application/octet-stream;
+        types {
+            application/json json;
+            model/gltf-binary glb;
+            model/gltf+json gltf;
+            application/octet-stream b3dm pnts i3dm cmpt bin;
+        }
+        try_files $uri =404;
+    }
+
+    # Do not expose state.json, locks, or any other unpublished path.
+    location /minetiles/ {
+        deny all;
+    }
+}

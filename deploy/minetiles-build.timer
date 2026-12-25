@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the MineTiles rebuild on a daily schedule
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=minetiles-build.service
+
+[Install]
+WantedBy=timers.target

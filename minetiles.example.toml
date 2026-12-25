@@ -1,0 +1,29 @@
+# MineTiles configuration example.
+# Copy to minetiles.toml (or run `minetiles init --config minetiles.toml`).
+# Relative paths are resolved from this file's directory.
+
+[paths]
+imagery = "data/imagery"       # permanent raw-flight archive and catalog.json
+work = "data/work"             # disposable per-run ODM project directories
+runs = "data/runs"             # run.json records and per-stage logs
+published = "data/published"   # releases/, active/, state.json, .lock
+
+[odm]
+# docker: run the official ODM image through Docker.
+# local:  run an ODM-compatible local launcher executable.
+mode = "docker"
+docker_executable = "docker"
+# For reproducible rebuilds prefer a pinned ODM version or image digest here.
+docker_image = "opendronemap/odm:latest"
+local_executable = "odm"
+project_name = "mine"
+# Optional `docker run --user` value, for example "1000:1000".
+docker_user = ""
+# 0 disables the ODM command timeout. A non-zero value is in seconds.
+timeout_seconds = 0
+# Extra ODM options appended before CLI `--arg` options.
+extra_args = ["--feature-quality", "high", "--skip-orthophoto"]
+
+[lock]
+# Seconds to wait for another archive/build/publish operation. 0 fails fast.
+timeout_seconds = 0
