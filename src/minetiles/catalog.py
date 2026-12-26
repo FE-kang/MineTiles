@@ -471,6 +471,12 @@ class PlannedImage:
     superseded_by: str | None = None
 
 
+def flight_positions(imagery_dir: Path, flight: Flight) -> dict[str, Position]:
+    """Return camera positions for every image in an archived flight."""
+    photos = flight_photos_dir(imagery_dir, flight.id)
+    return _positions_for_flight(imagery_dir, flight, _list_image_files(photos))
+
+
 def select_effective_images(imagery_dir: Path) -> tuple[list[PlannedImage], list[PlannedImage]]:
     """Return (included, excluded) images for a full-mine reconstruction.
 

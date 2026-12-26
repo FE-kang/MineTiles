@@ -142,6 +142,107 @@ def _stage_direct_images(
     return manifest
 
 
+def _write_local_context(
+    project_dir: Path,
+    source_manifest: dict[str, Any],
+    effective_manifest: dict[str, Any],
+    anchor: dict[str, float] | None,
+) -> Path:
+    """Write staging metadata consumed by the ODM-compatible local launcher.
+
+    Docker ODM ignores this sidecar directory. The local launcher uses it to
+    group flat staged images by catalog flight, apply update regions, and use a
+    stable shared ENU anchor across builds.
+    """
+    context_dir = project_dir / "minetiles"
+    context_dir.mkdir(parents=True, exist_ok=True)
+    flight_entries: list[dict[str, Any]] = []
+    for raw in source_manifest.get("flights") or []:
+        if not isinstance(raw, dict) or not isinstance(raw.get("id"), str):
+            continue
+        entry: dict[str, Any] = {
+            "id": raw["id"],
+            "kind": raw.get("kind", "baseline"),
+            "captured_at": raw.get("captured_at"),
+        }
+        geometry = raw.get("region_geometry")
+        if isinstance(geometry, dict):
+            entry["region"] = geometry
+            regions_dir = context_dir / "regions"
+            regions_dir.mkdir(parents=True, exist_ok=True)
+            write_json_atomic(regions_dir / f"{raw['id']}.geojson", geometry)
+        flight_entries.append(entry)
+    if not flight_entries:
+        flight_entries = [{"id": "baseline", "kind": "baseline", "captured_at": None}]
+    included_entries: list[dict[str, Any]] = []
+    for record in effective_manifest.get("included") or []:
+        if not isinstance(record, dict) or not record.get("staged_name"):
+            continue
+        included_entries.append(
+            {
+                "flight_id": record.get("flight_id") or "baseline",
+                "source": record.get("source") or record.get("staged_name"),
+                "staged_name": record["staged_name"],
+            }
+        )
+    context = {
+        "version": 1,
+        "generated_at": utc_now_iso(),
+        "kind": source_manifest.get("kind"),
+        "anchor": anchor,
+        "flights": flight_entries,
+        "included": included_entries,
+    }
+    path = context_dir / "context.json"
+    write_json_atomic(path, context)
+    return path
+
+
+def _anchor_from_positions(positions: dict[str, catalog.Position]) -> dict[str, float] | None:
+    if not positions:
+        return None
+    values = list(positions.values())
+    return {
+        "lat": sum(item.lat for item in values) / len(values),
+        "lon": sum(item.lon for item in values) / len(values),
+    }
+
+
+def _catalog_anchor(settings: Settings, raw_flights: list[Any]) -> dict[str, float] | None:
+    baseline_id = next(
+        (
+            item.get("id")
+            for item in raw_flights
+            if isinstance(item, dict) and item.get("kind") == "baseline"
+        ),
+        None,
+    )
+    if not baseline_id:
+        return None
+    flight = next(
+        (item for item in catalog.list_flights(settings.imagery_dir) if item.id == baseline_id),
+        None,
+    )
+    if flight is None:
+        return None
+    try:
+        return _anchor_from_positions(catalog.flight_positions(settings.imagery_dir, flight))
+    except Exception:
+        return None
+
+
+def _anchor_from_image_dir(images_dir: Path) -> dict[str, float] | None:
+    positions: dict[str, catalog.Position] = {}
+    try:
+        for path in catalog.list_images(images_dir):
+            position = catalog.read_exif_gps(path)
+            if position is not None:
+                positions[path.name] = position
+    except Exception:
+        return None
+    return _anchor_from_positions(positions)
+
+
 def _run_with(runner: RunnerLike, command: list[str], log_path: Path, timeout: float) -> CommandResult:
     if hasattr(runner, "run"):
         return runner.run(command, log_path, timeout)
@@ -190,12 +291,21 @@ def _execute_build(
             effective_manifest, source_manifest = prepare(
                 images_dir, effective_manifest_path, run
             )
+            raw_flights = source_manifest.get("flights")
+            if isinstance(raw_flights, list) and raw_flights:
+                anchor = _catalog_anchor(settings, raw_flights)
+            else:
+                anchor = _anchor_from_image_dir(images_dir)
+            context_path = _write_local_context(
+                project_dir, source_manifest, effective_manifest, anchor
+            )
             run.stage_ok(
                 {
                     "included_images": effective_manifest.get("included_count", 0),
                     "excluded_images": effective_manifest.get("excluded_count", 0),
                     "manifest": str(effective_manifest_path),
                     "images_directory": str(images_dir),
+                    "local_context": str(context_path),
                 }
             )
 
@@ -280,10 +390,19 @@ def run_catalog_build(
         effective = catalog.materialize_effective_images(
             settings.imagery_dir, images_dir, manifest_path
         )
+        flight_records: list[dict[str, Any]] = []
+        for flight in flights:
+            record = flight.to_dict()
+            if flight.kind == "update" and flight.region:
+                region = catalog.Region.from_geojson(
+                    catalog.flight_dir(settings.imagery_dir, flight.id) / flight.region
+                )
+                record["region_geometry"] = region.to_geojson()
+            flight_records.append(record)
         source_manifest = {
             "kind": "catalog-effective-images",
             "generated_at": utc_now_iso(),
-            "flights": [flight.to_dict() for flight in flights],
+            "flights": flight_records,
             "effective_images": effective,
         }
         return effective, source_manifest

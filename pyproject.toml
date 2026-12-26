@@ -11,9 +11,17 @@ dependencies = ["Pillow>=10"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+local = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pycolmap>=3.10",
+    "pyproj>=3.6",
+    "shapely>=2.0",
+]
 
 [project.scripts]
 minetiles = "minetiles.cli:main"
+minetiles-local-odm = "minetiles.local_odm:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
