@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "generator": "MineTiles local ODM-compatible launcher",
+  "method": "CPU pycolmap sparse SfM + georeferenced 2.5D terrain height grid + full-resolution photo projection; feathered update mosaic; embedded-texture GLB-in-B3DM tiles",
+  "limitations": "Not CUDA PatchMatch dense MVS; terrain is a 2.5D photo-textured heightfield without vertical wall geometry.",
+  "project": "/home/maxkang/Develop/BackEnd/MineTiles/.validation-data/validation-project/data/work/20261226T031948Z-46caaa/datasets/mine",
+  "anchor": {
+    "lat": 46.65467686228139,
+    "lon": 6.53857784079668
+  },
+  "options": {
+    "resolution": 1600,
+    "grid_step": 2.0,
+    "tex_res": 0.5,
+    "tile_size": 256.0,
+    "blend_height": 24.0,
+    "blend_color": 18.0,
+    "erosion_m": 1.5,
+    "coverage_threshold": 0.995
+  },
+  "flights": [
+    {
+      "flight_id": "baseline-2012",
+      "kind": "baseline",
+      "captured_at": "2012-05-30T08:15:00Z",
+      "input_images": 127,
+      "prepared_images": 127,
+      "skipped_images": [],
+      "registered_cameras": 127,
+      "focal_ratio": 0.6938169614044146,
+      "alignment_rms_m": 2.9768282919165885,
+      "alignment_median_m": 2.6830033986823505,
+      "alignment_scale": 69.92854020988582,
+      "sparse_points_input": 47598,
+      "sparse_points_used": 42588,
+      "hull_area_m2": 544113.6565629462
+    }
+  ],
+  "compose": {
+    "updates": [],
+    "baseline_coverage_texels": 2100397,
+    "merged_coverage_texels": 2100397,
+    "baseline_adjacent_color_delta": 16.89774513244629
+  },
+  "tiles": {
+    "tileset": "/home/maxkang/Develop/BackEnd/MineTiles/.validation-data/validation-project/data/work/20261226T031948Z-46caaa/datasets/mine/odm_3dtiles/tileset.json",
+    "tile_count": 15,
+    "b3dm_bytes": 5196608,
+    "valid_cells": 129324,
+    "total_cells": 189376,
+    "duration_seconds": 0.141
+  },
+  "validation": {
+    "valid": true,
+    "asset_version": "1.0",
+    "tileset_count": 1,
+    "tile_count": 16,
+    "max_depth": 1,
+    "content_references": 15,
+    "content_count": 15,
+    "external_tileset_references": 0,
+    "b3dm_count": 15,
+    "b3dm_bytes": 5196608,
+    "glb_count": 0,
+    "glb_bytes": 0,
+    "other_content_count": 0,
+    "other_content_bytes": 0,
+    "checked_at": "2026-12-26T03:29:56Z"
+  },
+  "duration_seconds": 607.281
+}

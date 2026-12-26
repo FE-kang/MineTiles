@@ -1,0 +1,28 @@
+# MineTiles validation project: real Pix4D Eclepens quarry, 2012 baseline vs 2019 local update.
+[paths]
+imagery = "data/imagery"
+work = "data/work"
+runs = "data/runs"
+published = "data/published"
+
+[odm]
+# Docker-free local ODM-compatible launcher (CPU pycolmap SfM + photo-textured 2.5D surface).
+mode = "local"
+local_executable = "/home/maxkang/Develop/BackEnd/MineTiles/.venv/bin/minetiles-local-odm"
+project_name = "mine"
+timeout_seconds = 0
+extra_args = [
+  "--resolution", "1600",
+  "--grid-step", "2.0",
+  "--tex-res", "0.5",
+  "--tile-size", "256",
+  "--blend-height", "24",
+  "--blend-color", "18",
+  "--jpeg-quality", "88",
+  "--erosion-m", "1.5",
+  "--max-features", "4096",
+  "--threads", "8",
+]
+
+[lock]
+timeout_seconds = 0

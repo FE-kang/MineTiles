@@ -1,0 +1,12 @@
+{
+  "view": "top-down overview, matching camera 1202x1166",
+  "region_pixel_area": 116038,
+  "region_terrain_pixels": 116038,
+  "outside_terrain_pixels": 764577,
+  "region_pixels_changed_gt25": 77173,
+  "outside_pixels_changed_gt25": 8074,
+  "region_changed_fraction": 0.6651,
+  "outside_changed_fraction": 0.0106,
+  "region_mean_abs_diff": 47.49,
+  "outside_mean_abs_diff": 5.14
+}

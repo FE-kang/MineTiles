@@ -37,7 +37,12 @@ MineTiles 是面向露天矿山的**全矿重建、版本化发布与回滚工�
 
 ## 安装
 
-需要 Python 3.11+。默认的 ODM 模式还需要 Docker；或把 `odm.mode` 改为 `local` 使用本机 ODM 启动器。Pillow 用于读取航片 EXIF GPS。
+需要 Python 3.11+。默认的 ODM 模式还需要 Docker；或把 `odm.mode` 改为 `local` 使用本机 ODM 启动器。Pillow 用于读取航片 EXIF GPS。仓库自带一个无 Docker 的本地 ODM 兼容启动器 `minetiles-local-odm`（CPU pycolmap SfM + 地理配准 2.5D 照片纹理地表 + B3DM 瓦片导出），需要安装可选依赖 `.[local]`：
+
+```bash
+uv pip install --python .venv/bin/python -e '.[dev,local]'
+.venv/bin/minetiles-local-odm --help
+```
 
 使用 `uv`（推荐）：
 
@@ -232,6 +237,16 @@ docker run --rm [-v ...] [--user UID:GID] \
 <odm.local_executable> --project-path <work>/<run-id>/datasets <project_name> --3d-tiles [extra_args...]
 ```
 
+### 本地 ODM 兼容启动器（`minetiles-local-odm`）
+
+当 `odm.mode = "local"` 且 `odm.local_executable = "minetiles-local-odm"` 时，`minetiles build` 会在一次性工作目录中写入 `<datasets>/<project>/minetiles/context.json` 与 `minetiles/regions/<flight>.geojson`，告诉启动器本次生效影像属于哪个底图/局部更新航次、更新区多边形和统一 ENU 锚点（底图相机 EXIF GPS 均值）。启动器也兼容没有 `context.json` 的普通单目录输入，此时把目录内影像当作一个底图航次。
+
+启动器流程：按航次用 pycolmap 做 CPU 稀疏 SfM → 用 EXIF WGS84 相机 GPS 做 Umeyama 相似变换，统一配准到共享 ENU 锚点 → 由稀疏点云构建 2 m 网格 2.5D 高度场 → 反投影航片生成 0.5 m 纹理图集 → 对更新区按距离羽化融合高度（默认 24 m）与颜色（默认 18 m）→ 输出内嵌 GLB 纹理的 B3DM 瓦片与根 `tileset.json`（含 ENU→ECEF 变换）。若更新区或边界带纹理覆盖不足，启动器直接失败，不输出塌陷补丁。
+
+可调参数（写在 `odm.extra_args` 或 `minetiles build --arg ...`）：`--resolution`（SfM 缩放后长边像素，默认 1600）、`--grid-step`（高度网格间距 m，默认 2.0）、`--tex-res`（纹理分辨率 m，默认 0.5）、`--tile-size`（瓦片边长 m，默认 256）、`--blend-height` / `--blend-color`（更新区羽化距离 m）、`--erosion-m`（裁掉噪声边缘宽度 m）、`--max-features`、`--threads`、`--coverage-threshold`、`--sequential-threshold`。每次运行还会输出 `odm_preview/composed_ortho.jpg` 与 `local-build.json`（含配准误差、覆盖率、接缝色差与高差指标）。
+
+**边界**：它是无 GPU 环境下的轻量 ODM 兼容实现，不是官方 ODM 容器或 CUDA PatchMatch 稠密 MVS；输出为 2.5D 照片纹理高度地表，不包含垂直崖壁独立几何面。生产环境需要官方 ODM / Obj2Tiles 的几何成果时，把 `odm.mode` 设为 `docker` 即可，归档/筛选/校验/版本与回滚逻辑不变。
+
 要点：
 
 - 镜像/版本由 `odm.docker_image` 配置。生产环境建议固定 ODM 版本或镜像 digest，而不是长期使用 `latest`。
@@ -333,8 +348,8 @@ systemctl list-timers minetiles-build.timer
 ## 验证范围与已知边界
 
 - 本仓库的自动化测试（`tests/`）覆盖配置/归档、GeoJSON 区域、EXIF/CSV GPS、更新筛选、B3DM/GLB/外部 tileset 校验、不可变发布与篡改检测、原子切换语义、回滚、清理、run 状态与日志、ODM 命令构造与失败处理、CLI 端到端流程。测试中的 ODM 由 **fake runner** 模拟，不调用真实 Docker/ODM。
-- 真实数据验证记录见 [`docs/validation/README.md`](docs/validation/README.md) 与 [`docs/validation/cesium-two-releases.png`](docs/validation/cesium-two-releases.png)：已用 Cesium 官方真实 B3DM 示例发布两个不可变版本，并在 CesiumJS 1.121 中经稳定入口加载、切换和回滚截图；真实 B3DM 校验过程中发现并修复了 8 字节对齐零填充兼容问题。也已下载 Brighton Beach 真实无人机航片，验证了归档保留、EXIF GPS 解析、局部更新区域筛选与 ODM 输入工作副本生成。
-- 当前交付环境没有 Docker、ODM、Obj2Tiles、Nginx 和真实矿区航片，因此**真实 ODM 摄影测量重建、真实 Obj2Tiles 输出兼容性和 nginx -t 尚未在本机执行**。上述验证中的 Cesium 静态服务由 Python `http.server` 模拟 `/minetiles/` 目录映射，页面底图使用本地经纬网纹理。首次上线前请在目标机器执行一个真实小区块构建，并运行 `minetiles verify` 与 `nginx -t`。
+- 真实数据验证记录见 [`docs/validation/README.md`](docs/validation/README.md) 与 [`docs/validation/quarry-AB-top.jpg`](docs/validation/quarry-AB-top.jpg)：使用 Pix4D Eclepens 采石场 2012 与 2019 两个真实时相航片，在同一地理区域上由本地 ODM 兼容启动器完整重建并发布 **A = 2012 全矿底图（v001，127 张）** 与 **B = 同一 2012 底图在更新区外保持不变 + 更新区内替换为 2019 局部更新航次（v002，107 张底图 + 35 张 2019 更新影像，替代 20 张底图影像）**，在 CesiumJS 1.121 中以完全相同相机位姿加载对比，并完成 `verify`、`rollback` 与恢复切换。2019 更新航次是 2019 全量 347 张航片中的任务区 35 张子集（已在验证文档中明确披露）。本地重建结果为 CPU SfM + 2.5D 照片纹理地表，不是 CUDA PatchMatch 稠密 MVS 三角网。
+- 当前交付环境没有 Docker、GPU/CUDA、官方 ODM、Obj2Tiles 和 Nginx，因此**官方 ODM 容器、Obj2Tiles 真实输出兼容性和 `nginx -t` 尚未在本机执行**；本地启动器的 B3DM/GLB 结构已由 MineTiles 校验器与 Cesium 实际加载验证。上述验证中的 Cesium 静态服务由 Python `http.server` 模拟 `/minetiles/` 目录映射，首次上线前请在目标机器执行一个真实构建并运行 `minetiles verify` 与 `nginx -t`。
 - 校验是结构与完整性校验，不评估重建几何精度、正射/纹理质量、地理配准误差或视觉空洞；这些仍需人工检查成果。
 - 有效影像替代以相机位置点与补飞区域的关系为准，不会计算相机视场 footprint 或影像重叠网格；补飞区域应外扩覆盖重叠区，并先用 `plan` 确认。
 - 发布采用单机文件锁和 POSIX 原子 rename；不支持多个主机同时写同一 `published` 目录。Web 服务器与构建机分开时，需要用你选择的同步方式把**完整**的 `releases/` 和更新后的 `active/` 同步过去，并保持相对目录结构。

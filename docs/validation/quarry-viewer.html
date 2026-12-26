@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MineTiles quarry A/B comparison</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.121.0/Build/Cesium/Widgets/widgets.css">
+<style>
+  html, body, #c { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #07111d; }
+  .cesium-viewer-bottom, .cesium-viewer-toolbar, .cesium-widget-credits { display: none !important; }
+  #hud {
+    position: fixed; left: 16px; top: 14px; z-index: 10;
+    font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #e8f1fa; background: rgba(7, 17, 29, 0.78);
+    border: 1px solid rgba(140, 190, 230, 0.35); border-radius: 6px;
+    padding: 10px 13px; max-width: 520px; pointer-events: none;
+  }
+  #hud b { color: #7fd7ff; font-size: 15px; }
+  #hud .dim { color: #9db3c8; }
+  #hud .warn { color: #ffcf7a; }
+</style>
+<script>window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.121.0/Build/Cesium/";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.121.0/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+<div id="c"></div>
+<div id="hud"><b id="title">loading…</b><br><span id="detail" class="dim"></span></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const num = (key, fallback) => {
+    const v = q.get(key);
+    return v === null || v === "" ? fallback : Number(v);
+  };
+  const title = q.get("label") || "MineTiles release";
+  const note = q.get("note") || "";
+  const url = q.get("url") || "/quarry/active/tileset.json";
+  document.getElementById("title").textContent = title;
+  const detail = document.getElementById("detail");
+  detail.textContent = note || url;
+  try {
+    const viewer = new Cesium.Viewer("c", {
+      timeline: false, animation: false, baseLayerPicker: false, geocoder: false,
+      homeButton: false, navigationHelpButton: false, sceneModePicker: false,
+      selectionIndicator: false, infoBox: false, fullscreenButton: false,
+      shouldAnimate: false, requestRenderMode: false,
+      contextOptions: { webgl: { preserveDrawingBuffer: true } },
+    });
+    viewer.scene.backgroundColor = Cesium.Color.fromCssColorString("#07111d");
+    viewer.scene.globe.show = false;
+    if (viewer.scene.skyBox) viewer.scene.skyBox.show = false;
+    if (viewer.scene.sun) viewer.scene.sun.show = false;
+    if (viewer.scene.moon) viewer.scene.moon.show = false;
+    viewer.scene.skyAtmosphere.show = false;
+    viewer.scene.fog.enabled = false;
+    viewer.scene.postProcessStages.fxaa.enabled = true;
+    viewer.imageryLayers.removeAll();
+    viewer.cesiumWidget.creditContainer.style.display = "none";
+
+    const tileset = await Cesium.Cesium3DTileset.fromUrl(url, {
+      maximumScreenSpaceError: num("sse", 1),
+      dynamicScreenSpaceError: false,
+      skipLevelOfDetail: false,
+      shadows: false,
+    });
+    viewer.scene.primitives.add(tileset);
+
+    const lon = num("lon", 6.5385778407966795);
+    const lat = num("lat", 46.654676862281384);
+    const alt = num("alt", 565);
+    const heading = Cesium.Math.toRadians(num("heading", 0));
+    const pitch = Cesium.Math.toRadians(num("pitch", -90));
+    const roll = Cesium.Math.toRadians(num("roll", 0));
+    const range = num("range", 760);
+    viewer.camera.lookAt(
+      Cesium.Cartesian3.fromDegrees(lon, lat, alt),
+      new Cesium.HeadingPitchRange(heading, pitch, range)
+    );
+    viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+
+    window.__tileset = tileset;
+    window.__viewer = viewer;
+    window.__region = { requested: Boolean(q.get("region")), drawn: false, vertices: 0 };
+    const regionUrl = q.get("region");
+    if (regionUrl) {
+      try {
+        const gj = await (await fetch(regionUrl)).json();
+        const rings = [];
+        const collect = (g) => {
+          if (!g) return;
+          if (g.type === "Polygon") rings.push(g.coordinates[0]);
+          else if (g.type === "MultiPolygon") g.coordinates.forEach((p) => rings.push(p[0]));
+          else if (g.type === "Feature") collect(g.geometry);
+          else if (g.type === "FeatureCollection") g.features.forEach((f) => collect(f));
+        };
+        collect(gj);
+        for (let i = 0; i < 60 && !tileset.tilesLoaded; i++) {
+          await new Promise((resolve) => setTimeout(resolve, 250));
+        }
+        const color = Cesium.Color.fromCssColorString(q.get("regionColor") || "#ff4136");
+        for (const ring of rings) {
+          const pts = [];
+          for (let i = 0; i < ring.length; i++) {
+            const a = ring[i];
+            const b = ring[(i + 1) % ring.length];
+            const dist = Math.hypot(
+              (b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180) * 111320,
+              (b[1] - a[1]) * 111320
+            );
+            const steps = Math.max(1, Math.ceil(dist / 6));
+            for (let s = 0; s < steps; s++) {
+              const t = s / steps;
+              pts.push(Cesium.Cartographic.fromDegrees(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), 0));
+            }
+          }
+          pts.push(pts[0]);
+          const sampled = await viewer.scene.sampleHeightMostDetailed(pts);
+          const positions = sampled.map((c) => {
+            const h = Number.isFinite(c.height) ? c.height : alt;
+            window.__region.heights = (window.__region.heights || []).concat([h]);
+            return Cesium.Cartesian3.fromRadians(c.longitude, c.latitude, h + 3.0);
+          });
+          viewer.entities.add({
+            polyline: {
+              positions,
+              width: num("regionWidth", 2.5),
+              material: color,
+              depthTest: false,
+              arcType: Cesium.ArcType.NONE,
+            },
+          });
+          window.__region.vertices += positions.length;
+        }
+        window.__region.drawn = true;
+        viewer.scene.requestRender();
+      } catch (err) {
+        window.__region.error = String(err && err.stack ? err.stack : err);
+      }
+    }
+    let frames = 0;
+    viewer.scene.postRender.addEventListener(() => {
+      if (tileset.tilesLoaded) {
+        frames += 1;
+        if (frames >= 4) window.__ready = true;
+      }
+    });
+    const stats = {
+      tilesLoaded: false,
+      rootChildren: 0,
+      visibleTiles: 0,
+      releaseId: q.get("release") || null,
+    };
+    window.__stats = stats;
+    const update = () => {
+      stats.tilesLoaded = tileset.tilesLoaded;
+      const root = tileset.root;
+      stats.rootChildren = root && root.children ? root.children.length : 0;
+      const names = new Set();
+      const walk = (tile) => {
+        if (!tile) return;
+        if (tile.content && tile.content.ready) names.add(tile.content.url);
+        (tile.children || []).forEach(walk);
+      };
+      walk(root);
+      stats.loadedContentCount = names.size;
+      window.__stats = stats;
+    };
+    viewer.scene.postRender.addEventListener(update);
+  } catch (error) {
+    window.__error = String(error && error.stack ? error.stack : error);
+    detail.textContent = "ERROR: " + window.__error;
+    detail.className = "warn";
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>

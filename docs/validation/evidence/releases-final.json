@@ -1,0 +1,58 @@
+[
+  {
+    "release_id": "v002",
+    "published_at": "2026-12-26T03:41:22Z",
+    "active": true,
+    "files": 17,
+    "source": {
+      "kind": "catalog-effective-images",
+      "manifest": "provenance/source-manifest.json"
+    },
+    "validation": {
+      "valid": true,
+      "asset_version": "1.0",
+      "tileset_count": 1,
+      "tile_count": 16,
+      "max_depth": 1,
+      "content_references": 15,
+      "content_count": 15,
+      "external_tileset_references": 0,
+      "b3dm_count": 15,
+      "b3dm_bytes": 5206576,
+      "glb_count": 0,
+      "glb_bytes": 0,
+      "other_content_count": 0,
+      "other_content_bytes": 0,
+      "checked_at": "2026-12-26T03:41:22Z"
+    },
+    "manifest": "/home/maxkang/Develop/BackEnd/MineTiles/.validation-data/validation-project/data/published/releases/v002/release.json"
+  },
+  {
+    "release_id": "v001",
+    "published_at": "2026-12-26T03:29:57Z",
+    "active": false,
+    "files": 17,
+    "source": {
+      "kind": "catalog-effective-images",
+      "manifest": "provenance/source-manifest.json"
+    },
+    "validation": {
+      "valid": true,
+      "asset_version": "1.0",
+      "tileset_count": 1,
+      "tile_count": 16,
+      "max_depth": 1,
+      "content_references": 15,
+      "content_count": 15,
+      "external_tileset_references": 0,
+      "b3dm_count": 15,
+      "b3dm_bytes": 5196608,
+      "glb_count": 0,
+      "glb_bytes": 0,
+      "other_content_count": 0,
+      "other_content_bytes": 0,
+      "checked_at": "2026-12-26T03:29:57Z"
+    },
+    "manifest": "/home/maxkang/Develop/BackEnd/MineTiles/.validation-data/validation-project/data/published/releases/v001/release.json"
+  }
+]

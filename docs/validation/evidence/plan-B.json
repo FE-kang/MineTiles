@@ -1,0 +1,960 @@
+{
+  "included_count": 142,
+  "excluded_count": 20,
+  "included": [
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1146.JPG",
+      "lon": 6.543260424914226,
+      "lat": 46.65611625
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1147.JPG",
+      "lon": 6.5423845,
+      "lat": 46.65603319997192
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1148.JPG",
+      "lon": 6.541557961994855,
+      "lat": 46.656094199986605
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1149.JPG",
+      "lon": 6.540702,
+      "lat": 46.65608729999777
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1150.JPG",
+      "lon": 6.539833800008485,
+      "lat": 46.65613879997968
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1151.JPG",
+      "lon": 6.538983299993938,
+      "lat": 46.65617870001895
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1152.JPG",
+      "lon": 6.538137800018534,
+      "lat": 46.65620579999051
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1153.JPG",
+      "lon": 6.5372924999999995,
+      "lat": 46.6562412
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1154.JPG",
+      "lon": 6.53641060001662,
+      "lat": 46.65627930000458
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1155.JPG",
+      "lon": 6.535549399994816,
+      "lat": 46.65633030000831
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1156.JPG",
+      "lon": 6.5346924,
+      "lat": 46.656345
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1157.JPG",
+      "lon": 6.5342678,
+      "lat": 46.65603329999824
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1158.JPG",
+      "lon": 6.5351058,
+      "lat": 46.6560328
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1159.JPG",
+      "lon": 6.535980200010051,
+      "lat": 46.65598979996039
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1160.JPG",
+      "lon": 6.536767700020462,
+      "lat": 46.656008
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1161.JPG",
+      "lon": 6.5375976,
+      "lat": 46.655991100002645
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1162.JPG",
+      "lon": 6.538415399985728,
+      "lat": 46.65595230002266
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1163.JPG",
+      "lon": 6.539223599967582,
+      "lat": 46.65592649996556
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1164.JPG",
+      "lon": 6.5400924,
+      "lat": 46.655903800021804
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1165.JPG",
+      "lon": 6.54095340000565,
+      "lat": 46.655871600044044
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1166.JPG",
+      "lon": 6.541788400075202,
+      "lat": 46.655836599981974
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1167.JPG",
+      "lon": 6.54263900008896,
+      "lat": 46.6557901000241
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1168.JPG",
+      "lon": 6.543454800052103,
+      "lat": 46.65580159995277
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1169.JPG",
+      "lon": 6.543700899991589,
+      "lat": 46.65534830000257
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1170.JPG",
+      "lon": 6.5429059999999994,
+      "lat": 46.655468699967976
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1171.JPG",
+      "lon": 6.5420488,
+      "lat": 46.655436
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1172.JPG",
+      "lon": 6.541231299927378,
+      "lat": 46.655474800012165
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1173.JPG",
+      "lon": 6.5403735000458,
+      "lat": 46.655524600043826
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1174.JPG",
+      "lon": 6.539508,
+      "lat": 46.65556090000534
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1175.JPG",
+      "lon": 6.538649700037495,
+      "lat": 46.655596500023876
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1180.JPG",
+      "lon": 6.53441545000632,
+      "lat": 46.65579474998885
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1181.JPG",
+      "lon": 6.5335767,
+      "lat": 46.65587569997053
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1182.JPG",
+      "lon": 6.533314299900695,
+      "lat": 46.655523199954786
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1183.JPG",
+      "lon": 6.534156299996734,
+      "lat": 46.655450300038716
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1184.JPG",
+      "lon": 6.5350184,
+      "lat": 46.6554882999974
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1189.JPG",
+      "lon": 6.539206499947241,
+      "lat": 46.6553003
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1190.JPG",
+      "lon": 6.540060699987085,
+      "lat": 46.65526859999631
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1191.JPG",
+      "lon": 6.540892100012471,
+      "lat": 46.65522610000938
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1192.JPG",
+      "lon": 6.5417555000347,
+      "lat": 46.65520989999736
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1193.JPG",
+      "lon": 6.542571300044984,
+      "lat": 46.65515709998124
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1194.JPG",
+      "lon": 6.543390899949723,
+      "lat": 46.65513
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1195.JPG",
+      "lon": 6.544245700009609,
+      "lat": 46.6550894
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1196.JPG",
+      "lon": 6.544020800106327,
+      "lat": 46.65466039998648
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1197.JPG",
+      "lon": 6.543219400020905,
+      "lat": 46.65473529996027
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1198.JPG",
+      "lon": 6.54234220000766,
+      "lat": 46.6547495
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1199.JPG",
+      "lon": 6.5414981999930095,
+      "lat": 46.654790100002636
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1200.JPG",
+      "lon": 6.540635100058612,
+      "lat": 46.65484189998607
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1201.JPG",
+      "lon": 6.539788,
+      "lat": 46.65486109999911
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1202.JPG",
+      "lon": 6.538946199996591,
+      "lat": 46.654897999999996
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1207.JPG",
+      "lon": 6.534684399986729,
+      "lat": 46.6550817
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1208.JPG",
+      "lon": 6.533825799997014,
+      "lat": 46.65510619994995
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1209.JPG",
+      "lon": 6.533019100017892,
+      "lat": 46.6551976
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1210.JPG",
+      "lon": 6.532608,
+      "lat": 46.65483380000848
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1211.JPG",
+      "lon": 6.5334395,
+      "lat": 46.65481589999023
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1212.JPG",
+      "lon": 6.534311,
+      "lat": 46.65475509999427
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1218.JPG",
+      "lon": 6.5392916,
+      "lat": 46.6544835
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1219.JPG",
+      "lon": 6.540131299990363,
+      "lat": 46.6544179000429
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1220.JPG",
+      "lon": 6.540965900015972,
+      "lat": 46.65441239997167
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1221.JPG",
+      "lon": 6.541770699957319,
+      "lat": 46.65435370000739
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1222.JPG",
+      "lon": 6.54261880002521,
+      "lat": 46.654297700032394
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1223.JPG",
+      "lon": 6.543463899985205,
+      "lat": 46.6542532000303
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1224.JPG",
+      "lon": 6.5436871000581736,
+      "lat": 46.653804300011
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1225.JPG",
+      "lon": 6.5428735000458,
+      "lat": 46.65389570000257
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1226.JPG",
+      "lon": 6.542007799975336,
+      "lat": 46.65394009999515
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1227.JPG",
+      "lon": 6.541161099977733,
+      "lat": 46.65398992998727
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1228.JPG",
+      "lon": 6.540286859962985,
+      "lat": 46.65404388001274
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1229.JPG",
+      "lon": 6.539441,
+      "lat": 46.6541035
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1230.JPG",
+      "lon": 6.538568400049882,
+      "lat": 46.6541516999887
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1234.JPG",
+      "lon": 6.535190300005736,
+      "lat": 46.654396999999996
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1235.JPG",
+      "lon": 6.534167400004191,
+      "lat": 46.654408199996695
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1236.JPG",
+      "lon": 6.533255699989684,
+      "lat": 46.65451109995538
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1237.JPG",
+      "lon": 6.5329594000035485,
+      "lat": 46.65415829999912
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1238.JPG",
+      "lon": 6.5337539000039,
+      "lat": 46.65408460001427
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1239.JPG",
+      "lon": 6.534603899998637,
+      "lat": 46.65406410000665
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1240.JPG",
+      "lon": 6.5353741000194585,
+      "lat": 46.65399959998118
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1241.JPG",
+      "lon": 6.536207300024313,
+      "lat": 46.653943
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1242.JPG",
+      "lon": 6.537024300017721,
+      "lat": 46.6538658999955
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1243.JPG",
+      "lon": 6.537846600008657,
+      "lat": 46.65381069999779
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1244.JPG",
+      "lon": 6.538671832994366,
+      "lat": 46.65374756999672
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1245.JPG",
+      "lon": 6.5394643500180045,
+      "lat": 46.65368174999486
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1246.JPG",
+      "lon": 6.540262100016079,
+      "lat": 46.653603900006004
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1247.JPG",
+      "lon": 6.541085,
+      "lat": 46.65354609999867
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1248.JPG",
+      "lon": 6.5418928,
+      "lat": 46.65348660000385
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1249.JPG",
+      "lon": 6.542731,
+      "lat": 46.653398200009576
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1250.JPG",
+      "lon": 6.542549799983672,
+      "lat": 46.65298859998438
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1251.JPG",
+      "lon": 6.541758399931254,
+      "lat": 46.653137899994924
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1252.JPG",
+      "lon": 6.540874900002162,
+      "lat": 46.65318259999374
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1253.JPG",
+      "lon": 6.540044,
+      "lat": 46.6532792
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1254.JPG",
+      "lon": 6.539227100008085,
+      "lat": 46.653371299977906
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1255.JPG",
+      "lon": 6.5383616,
+      "lat": 46.653474799967
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1256.JPG",
+      "lon": 6.537495600018526,
+      "lat": 46.653548
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1257.JPG",
+      "lon": 6.536659299985626,
+      "lat": 46.653635
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1258.JPG",
+      "lon": 6.535814799988138,
+      "lat": 46.653726
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1259.JPG",
+      "lon": 6.534981,
+      "lat": 46.653808399999996
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1260.JPG",
+      "lon": 6.534956899996004,
+      "lat": 46.65346340000558
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1261.JPG",
+      "lon": 6.535751299982069,
+      "lat": 46.65339429998531
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1262.JPG",
+      "lon": 6.5365715,
+      "lat": 46.6533128
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1263.JPG",
+      "lon": 6.5373744,
+      "lat": 46.6532135
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1264.JPG",
+      "lon": 6.538166200019648,
+      "lat": 46.6531285
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1265.JPG",
+      "lon": 6.5390292,
+      "lat": 46.6530208
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1266.JPG",
+      "lon": 6.539817561998951,
+      "lat": 46.652929659999174
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1267.JPG",
+      "lon": 6.540699099937926,
+      "lat": 46.652847299987556
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1268.JPG",
+      "lon": 6.541528488986426,
+      "lat": 46.6527335200206
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1269.JPG",
+      "lon": 6.54171,
+      "lat": 46.6522424
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1270.JPG",
+      "lon": 6.5408919999999995,
+      "lat": 46.65231339998742
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1271.JPG",
+      "lon": 6.540045699973978,
+      "lat": 46.652317
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1272.JPG",
+      "lon": 6.539180099990655,
+      "lat": 46.6523791000073
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0041.JPG",
+      "lon": 6.535066593611111,
+      "lat": 46.654516601944444
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0042.JPG",
+      "lon": 6.5355980888888885,
+      "lat": 46.65434918222222
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0043.JPG",
+      "lon": 6.5360800305555555,
+      "lat": 46.654170281666666
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0044.JPG",
+      "lon": 6.5365889875,
+      "lat": 46.65397953833333
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0064.JPG",
+      "lon": 6.538342796666667,
+      "lat": 46.65405114722222
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0065.JPG",
+      "lon": 6.537828883611111,
+      "lat": 46.65421569694444
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0066.JPG",
+      "lon": 6.537311376111111,
+      "lat": 46.65437324777778
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0067.JPG",
+      "lon": 6.536787801666667,
+      "lat": 46.65453689472222
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0068.JPG",
+      "lon": 6.536282653333333,
+      "lat": 46.65473921277778
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0069.JPG",
+      "lon": 6.535772040277777,
+      "lat": 46.65490754527777
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0070.JPG",
+      "lon": 6.535257653055555,
+      "lat": 46.65509603138889
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0084.JPG",
+      "lon": 6.535199988333333,
+      "lat": 46.65578743527777
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0085.JPG",
+      "lon": 6.5357223483333335,
+      "lat": 46.65560615444444
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0086.JPG",
+      "lon": 6.536222705277778,
+      "lat": 46.655422268888884
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0087.JPG",
+      "lon": 6.536731592222222,
+      "lat": 46.65523950055555
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0088.JPG",
+      "lon": 6.537250879444445,
+      "lat": 46.6550714625
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0089.JPG",
+      "lon": 6.537779325555555,
+      "lat": 46.654895609166665
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0090.JPG",
+      "lon": 6.538270768888888,
+      "lat": 46.65469530777778
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0091.JPG",
+      "lon": 6.538793879166667,
+      "lat": 46.654524466666665
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0110.JPG",
+      "lon": 6.538692888888889,
+      "lat": 46.655219519999996
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0111.JPG",
+      "lon": 6.538204835555556,
+      "lat": 46.65540775416667
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0112.JPG",
+      "lon": 6.537688636388888,
+      "lat": 46.65562376166667
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0113.JPG",
+      "lon": 6.537167148888889,
+      "lat": 46.65574227472222
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0267.JPG",
+      "lon": 6.537128719722222,
+      "lat": 46.65393948916667
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0268.JPG",
+      "lon": 6.537435998611111,
+      "lat": 46.65427769694444
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0269.JPG",
+      "lon": 6.537660633611111,
+      "lat": 46.654630374722224
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0270.JPG",
+      "lon": 6.5379029469444445,
+      "lat": 46.65501646361111
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0271.JPG",
+      "lon": 6.538199245555555,
+      "lat": 46.65533295
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0272.JPG",
+      "lon": 6.538441654722222,
+      "lat": 46.655707236666665
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0277.JPG",
+      "lon": 6.537600373333333,
+      "lat": 46.65581475916667
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0278.JPG",
+      "lon": 6.537332743611111,
+      "lat": 46.65545743
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0279.JPG",
+      "lon": 6.537051900555555,
+      "lat": 46.65510681194444
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0280.JPG",
+      "lon": 6.536794268055555,
+      "lat": 46.654762723333334
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0281.JPG",
+      "lon": 6.536502599722222,
+      "lat": 46.65440728222222
+    },
+    {
+      "flight_id": "update-2019",
+      "source": "ER-02-21260_0129_0282.JPG",
+      "lon": 6.536272696666667,
+      "lat": 46.654047211388885
+    }
+  ],
+  "excluded": [
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1176.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1177.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1178.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1179.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1185.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1186.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1187.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1188.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1203.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1204.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1205.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1206.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1213.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1214.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1215.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1216.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1217.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1231.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1232.JPG",
+      "superseded_by": "update-2019"
+    },
+    {
+      "flight_id": "baseline-2012",
+      "source": "IMG_1233.JPG",
+      "superseded_by": "update-2019"
+    }
+  ]
+}

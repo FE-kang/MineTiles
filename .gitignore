@@ -12,3 +12,4 @@ minetiles.toml
 *.log
 data/*
 !data/.gitkeep
+.validation-data/

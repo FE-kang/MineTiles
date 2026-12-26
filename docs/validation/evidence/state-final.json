@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "active": "v002",
+  "previous": "v001",
+  "history": [
+    {
+      "action": "publish",
+      "to": "v001",
+      "from": null,
+      "at": "2026-12-26T03:29:57Z"
+    },
+    {
+      "action": "publish",
+      "to": "v002",
+      "from": "v001",
+      "at": "2026-12-26T03:41:22Z"
+    },
+    {
+      "action": "rollback",
+      "to": "v001",
+      "from": "v002",
+      "at": "2026-12-26T03:43:05Z"
+    },
+    {
+      "action": "rollback",
+      "to": "v002",
+      "from": "v001",
+      "at": "2026-12-26T03:43:26Z"
+    }
+  ],
+  "updated_at": "2026-12-26T03:43:26Z"
+}
